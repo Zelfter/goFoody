@@ -1,2 +1,0 @@
-# goFoody
-Microservice + RAG
