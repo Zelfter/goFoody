@@ -1,12 +1,11 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: gofoody-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-gofoody123}
     ports:
-      - "3307:3306"
+      - "3308:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./database/create_database.sql:/docker-entrypoint-initdb.d/01-create-databases.sql:ro
@@ -24,10 +23,9 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: identity-service
-    container_name: gofoody-identity
     restart: unless-stopped
     ports:
-      - "8081:8081"
+      - "18081:8081"
     environment:
       PORT: 8081
       DB_USERNAME: root
@@ -47,7 +45,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: catalog-service
-    container_name: gofoody-catalog
     restart: unless-stopped
     ports:
       - "8082:8082"
@@ -72,7 +69,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: order-service
-    container_name: gofoody-order
     restart: unless-stopped
     ports:
       - "8083:8083"
@@ -100,7 +96,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: review-service
-    container_name: gofoody-review
     restart: unless-stopped
     ports:
       - "8084:8084"
@@ -123,7 +118,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: chatbot-service
-    container_name: gofoody-chatbot
     restart: unless-stopped
     ports:
       - "8085:8085"
@@ -147,7 +141,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: web-ui
-    container_name: gofoody-webui
     restart: unless-stopped
     ports:
       - "8086:8086"
@@ -166,7 +159,6 @@ services:
       dockerfile: Dockerfile.service
       args:
         SERVICE: api-gateway
-    container_name: gofoody-gateway
     restart: unless-stopped
     ports:
       - "8080:8080"

@@ -19,7 +19,7 @@ CREATE DATABASE IF NOT EXISTS engagement_db CHARACTER SET utf8mb4 COLLATE utf8mb
 
 ## 2. Kiểm tra cấu hình kết nối MySQL
 
-Mặc định các service kết nối tới `127.0.0.1:3307` (`root` / `gofoody123`, tương thích container `gofoody-mysql`).
+Mặc định các service kết nối tới `127.0.0.1:3308` (`root` / `gofoody123`, cổng host của MySQL trong Docker Compose).
 
 Nếu bạn dùng **XAMPP / MySQL Workbench** ở cổng `3306` với mật khẩu khác, sửa trong 4 file sau:
 - `identity-service/src/main/resources/application.properties`
@@ -88,6 +88,6 @@ Customer gốc Python : kg28 / Jammu@123
 - **Lỗi `Port(s) already bound: 8080: Address already in use`:**
   Dừng container/process cũ đang chiếm cổng (ví dụ `docker stop gofoody-backend` hoặc `./scripts/stop-all.sh`).
 - **Lỗi không kết nối được MySQL:**
-  Kiểm tra MySQL đã chạy chưa, đúng port (`3307` cho Docker MySQL, `3306` cho XAMPP/Workbench) và đúng mật khẩu.
+  Kiểm tra MySQL đã chạy chưa, đúng port (`3308` cho Docker Compose MySQL, `3306` cho XAMPP/Workbench) và đúng mật khẩu.
 - **Chatbot chưa có dữ liệu món ăn (`storeSize: 0`):**
   Đảm bảo `catalog-service` (8082) đã chạy trước khi `chatbot-service` (8085) khởi động; sau đó đăng nhập Admin và gọi `POST /api/chatbot/refresh` (kèm Bearer token) hoặc hỏi lại chatbot để tự đồng bộ.

@@ -99,8 +99,10 @@ docker compose ps
 Truy cập:
 - **Website (qua API Gateway):** http://localhost:8080
 - **Kiểm tra sức khỏe toàn cụm:** http://localhost:8080/api/gateway/health
-- **Swagger UI từng service:** `http://localhost:<PORT>/swagger-ui` (8080–8086)
-- **Metrics Prometheus từng service:** `http://localhost:<PORT>/q/metrics` (8080–8086)
+- **MySQL từ máy host:** `127.0.0.1:3308` (Compose ánh xạ cổng container `3306` sang `3308` để tránh xung đột cổng)
+- **Identity service (truy cập trực tiếp từ máy host):** http://localhost:18081 (container vẫn nghe cổng 8081)
+- **Swagger UI:** `http://localhost:<PORT>/swagger-ui`; dùng cổng host `18081` cho identity và `8080`, `8082`–`8086` cho các service còn lại
+- **Metrics Prometheus:** `http://localhost:<PORT>/q/metrics`; dùng cổng host `18081` cho identity và `8080`, `8082`–`8086` cho các service còn lại
 
 Dừng cụm:
 ```bash
@@ -111,7 +113,7 @@ docker compose down
 
 ### Cách 2: Chạy local bằng script (`start-all.sh`)
 
-Đảm bảo MySQL đang chạy tại `127.0.0.1:3307` (root / `gofoody123`) — hoặc chạy riêng MySQL bằng Docker:
+Đảm bảo MySQL đang chạy tại `127.0.0.1:3308` (root / `gofoody123`) — hoặc chạy riêng MySQL bằng Docker:
 
 ```bash
 docker compose up -d mysql
